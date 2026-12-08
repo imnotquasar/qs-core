@@ -40,4 +40,9 @@ NeedsConfig.Consumables = {
     cola         = { thirst = 25, hunger = 5, verb = 'drink' },
     coffee       = { thirst = 15, verb = 'drink' },
     energy_drink = { thirst = 35, verb = 'drink' },
+    water_bottle = { thirst = 30, verb = 'drink' },
+    kurkakola    = { thirst = 25, hunger = 5, verb = 'drink' },
+    milk         = { thirst = 25, hunger = 5, verb = 'drink' },
+    tosti        = { hunger = 30, verb = 'eat' },
+    snikkel_candy = { hunger = 15, verb = 'eat' },
 }

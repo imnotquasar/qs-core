@@ -19,9 +19,20 @@ core:RegisterItems({
     energy_drink = { label = 'Energy Drink', weight = 350, useable = true, description = 'Quenches thirst fast.' },
 })
 
+local lastUse = {}
+
+AddEventHandler('playerDropped', function()
+    lastUse[source] = nil
+end)
+
 AddEventHandler('qs:server:usedItem', function(src, item, itemData)
     local def = NeedsConfig.Consumables[item]
     if not def then return end
+
+    local now = GetGameTimer()
+    local last = lastUse[src]
+    if last and last.item == item and now - last.at < 1500 then return end
+    lastUse[src] = { item = item, at = now }
 
     local player = core:GetPlayer(src)
     if not player then return end

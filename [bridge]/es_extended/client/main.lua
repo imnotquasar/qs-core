@@ -126,6 +126,40 @@ RegisterNetEvent('qs:metadata:set', function(key, value)
     end
 end)
 
+local needs = { hunger = 100, thirst = 100 }
+
+local function esxStatusRunning()
+    return GetResourceState('esx_status') == 'started'
+end
+
+local function statusEntry(name)
+    local pct = tonumber(needs[name]) or 0
+    return { name = name, val = math.floor(pct * 10000), percent = pct }
+end
+
+local function pushStatus()
+    if esxStatusRunning() then return end
+    TriggerEvent('esx_status:onTick', { statusEntry('hunger'), statusEntry('thirst') })
+end
+
+AddEventHandler('esx_status:getStatus', function(name, cb)
+    if esxStatusRunning() or needs[name] == nil or type(cb) ~= 'function' then return end
+    cb(statusEntry(name))
+end)
+
+RegisterNetEvent('qs:metadata:set', function(key, value)
+    if key ~= 'hunger' and key ~= 'thirst' then return end
+    needs[key] = tonumber(value) or needs[key]
+    pushStatus()
+end)
+
+AddEventHandler('qs:client:onPlayerLoaded', function(d)
+    local meta = d and d.metadata or {}
+    needs.hunger = tonumber(meta.hunger) or 100
+    needs.thirst = tonumber(meta.thirst) or 100
+    SetTimeout(2000, pushStatus)
+end)
+
 RegisterNetEvent('qs-inv:client:set', function(data)
     if useCustomInventory or not data or not data.items then return end
 
