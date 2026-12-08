@@ -71,10 +71,10 @@ tasks:
     src: ./tmp/files/oxmysql.zip
     dest: ./resources/[standalone]
 
-  # ox_lib 3.39.0
+  # ox_lib 3.43.1
   - action: download_file
     path: ./tmp/files/ox_lib.zip
-    url: https://github.com/overextended/ox_lib/releases/download/v3.39.0/ox_lib.zip
+    url: https://github.com/overextended/ox_lib/releases/download/v3.43.1/ox_lib.zip
 
   - action: unzip
     src: ./tmp/files/ox_lib.zip

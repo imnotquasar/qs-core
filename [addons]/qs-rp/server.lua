@@ -26,7 +26,7 @@ local function nearby(src, dist)
     if not sped or sped == 0 then return { src } end
     local sc = GetEntityCoords(sped)
     for _, pid in ipairs(GetPlayers()) do
-        pid = tonumber(pid)
+        local pid = tonumber(pid)
         local ped = GetPlayerPed(pid)
         if ped and ped ~= 0 and DoesEntityExist(ped) then
             if #(sc - GetEntityCoords(ped)) <= dist then
