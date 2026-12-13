@@ -1,3 +1,7 @@
+if GetResourceState('qs-inventory') ~= 'missing' or GetResourceState('ox_inventory') ~= 'missing' then
+    return
+end
+
 local inv = { slots = Config.Slots, columns = Config.Columns, items = {}, weight = 0, maxWeight = Config.MaxWeight }
 local isOpen = false
 local themeSent = false

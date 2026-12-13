@@ -1,3 +1,7 @@
+local function coreInventoryOn()
+    return GetResourceState('qs-coreinventory'):find('start') ~= nil and (GetResourceState('qs-inventory') == 'missing' and GetResourceState('ox_inventory') == 'missing')
+end
+
 local defaultItems = require 'shared.ox_items'
 
 local QS_INVENTORY_EXPORTS = { Items = true, Search = true, getCurrentWeapon = true, openInventory = true, setStashTarget = true }
@@ -155,13 +159,13 @@ RegisterNetEvent('qbx_core:client:oxForceOpen', function(inv, data)
 end)
 
 RegisterNetEvent('qbx_core:client:oxDrop', function(id, coords)
-    if GetResourceState('qs-coreinventory'):find('start') then
+    if coreInventoryOn() then
         exports['qs-coreinventory']:RegisterStashZone(id, coords, { radius = 2.0 })
     end
 end)
 
 RegisterNetEvent('qbx_core:client:oxDropRemove', function(id)
-    if GetResourceState('qs-coreinventory'):find('start') then
+    if coreInventoryOn() then
         exports['qs-coreinventory']:RemoveStashZone(id)
     end
 end)
@@ -197,7 +201,7 @@ register('getCurrentWeapon', getCurrentWeapon)
 register('openInventory', openInventory)
 register('openNearbyInventory', openNearbyInventory)
 register('closeInventory', function()
-    if GetResourceState('qs-coreinventory'):find('start') then exports['qs-coreinventory']:CloseInventory() end
+    if coreInventoryOn() then exports['qs-coreinventory']:CloseInventory() end
 end)
 register('displayMetadata', function() end)
 register('setStashTarget', function() end)

@@ -62,8 +62,16 @@ function BridgeSyncSharedCatalog()
         if not qsGangs[name] then core:RegisterGang(name, g) end
     end
 
+    local addedItems = {}
     for name, def in pairs(core:GetItems() or {}) do
-        if not QBCore.Shared.Items[name] then QBCore.Shared.Items[name] = BridgeQbItemFromDef(name, def) end
+        if not QBCore.Shared.Items[name] then
+            QBCore.Shared.Items[name] = BridgeQbItemFromDef(name, def)
+            addedItems[name] = QBCore.Shared.Items[name]
+        end
+    end
+    if next(addedItems) then
+        TriggerClientEvent('QBCore:Client:OnSharedUpdateMultiple', -1, 'Items', addedItems)
+        TriggerEvent('QBCore:Server:UpdateObject')
     end
 
     for name, j in pairs(core:GetJobs() or {}) do

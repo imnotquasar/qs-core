@@ -1,3 +1,8 @@
+if GetResourceState('qs-inventory') ~= 'missing' or GetResourceState('ox_inventory') ~= 'missing' then
+    print('^3[qs-coreinventory] qs-inventory / ox_inventory is installed: qs-coreinventory stays off (remove its ensure line to hide this).^0')
+    return
+end
+
 local core = exports['qs-core']
 local usableItems = {}
 

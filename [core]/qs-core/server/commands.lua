@@ -134,12 +134,14 @@ registerCommand('removemoney', 'command.qs', function(source, args)
     end
 end, 'Take money from a player')
 
-registerCommand('giveitem', 'command.qs', function(_, args)
-    local target, item, count = tonumber(args[1]), args[2], tonumber(args[3]) or 1
-    if not target or not item then return end
-    local player = QS.GetPlayer(target)
-    if player then player:addItem(item, count) end
-end, 'Give an item to a player')
+if GetResourceState('qs-inventory') == 'missing' and GetResourceState('ox_inventory') == 'missing' then
+    registerCommand('giveitem', 'command.qs', function(_, args)
+        local target, item, count = tonumber(args[1]), args[2], tonumber(args[3]) or 1
+        if not target or not item then return end
+        local player = QS.GetPlayer(target)
+        if player then player:addItem(item, count) end
+    end, 'Give an item to a player')
+end
 
 registerCommand('revive', 'command.qs', function(source, args, player)
     local target = tonumber(args[1]) or source

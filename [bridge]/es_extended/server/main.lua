@@ -591,6 +591,29 @@ RegisterNetEvent('esx:triggerServerCallback', function(name, requestId, _invoker
     end, ...)
 end)
 
+local statusChangeAt = {}
+
+AddEventHandler('playerDropped', function()
+    statusChangeAt[source] = nil
+end)
+
+RegisterNetEvent('esx_status:qsChange', function(name, value)
+    local src = source
+    if GetResourceState('esx_status') == 'started' then return end
+    if name ~= 'hunger' and name ~= 'thirst' then return end
+    value = tonumber(value)
+    if not value or value ~= value or value == math.huge or value == -math.huge then return end
+    local now = GetGameTimer()
+    local last = statusChangeAt[src] or {}
+    if last[name] and now - last[name] < 500 then return end
+    last[name] = now
+    statusChangeAt[src] = last
+    if value > 100 or value < -100 then value = value * 0.0001 end
+    value = math.max(-100, math.min(100, value))
+    local current = tonumber(core:GetMetadata(src, name)) or 0
+    core:SetMetadata(src, name, math.max(0, math.min(100, current + value)))
+end)
+
 function ESX.RegisterUsableItem(item, cb)
     if useQs then return end
     usableItems[item] = cb

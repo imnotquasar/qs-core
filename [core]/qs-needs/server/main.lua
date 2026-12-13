@@ -21,6 +21,13 @@ core:RegisterItems({
 
 local lastUse = {}
 
+local function consumedByInventory(item)
+    if GetResourceState('qs-inventory') ~= 'started' then return false end
+    local ok, list = pcall(function() return exports['qs-inventory']:GetItemList() end)
+    local def = ok and type(list) == 'table' and list[item]
+    return type(def) == 'table' and type(def.client) == 'table' and type(def.client.status) == 'table'
+end
+
 AddEventHandler('playerDropped', function()
     lastUse[source] = nil
 end)
@@ -28,6 +35,7 @@ end)
 AddEventHandler('qs:server:usedItem', function(src, item, itemData)
     local def = NeedsConfig.Consumables[item]
     if not def then return end
+    if consumedByInventory(item) then return end
 
     local now = GetGameTimer()
     local last = lastUse[src]

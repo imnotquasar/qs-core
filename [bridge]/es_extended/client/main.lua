@@ -147,6 +147,16 @@ AddEventHandler('esx_status:getStatus', function(name, cb)
     cb(statusEntry(name))
 end)
 
+local function changeStatus(name, value, sign)
+    if esxStatusRunning() or needs[name] == nil then return end
+    value = tonumber(value)
+    if not value or value ~= value or value <= 0 then return end
+    TriggerServerEvent('esx_status:qsChange', name, sign * value)
+end
+
+AddEventHandler('esx_status:add', function(name, value) changeStatus(name, value, 1) end)
+AddEventHandler('esx_status:remove', function(name, value) changeStatus(name, value, -1) end)
+
 RegisterNetEvent('qs:metadata:set', function(key, value)
     if key ~= 'hunger' and key ~= 'thirst' then return end
     needs[key] = tonumber(value) or needs[key]

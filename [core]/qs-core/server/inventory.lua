@@ -9,7 +9,8 @@ function Inventory.GetBackend()
 
     local mode = Config.Inventory or 'auto'
 
-    if GetResourceState('qs-coreinventory'):find('start') then
+    local fullInventoryInstalled = GetResourceState('qs-inventory') ~= 'missing' or GetResourceState('ox_inventory') ~= 'missing'
+    if not fullInventoryInstalled and GetResourceState('qs-coreinventory'):find('start') then
         backendCache = { kind = 'basic', exp = exports['qs-coreinventory'], name = 'qs-coreinventory' }
         return backendCache.kind, backendCache.exp
     end
@@ -117,8 +118,8 @@ function Inventory.GetSlotView(src)
     local kind, exp = Inventory.GetBackend()
     if not exp then return {} end
     if kind == 'advanced' then
-        local list = exp.GetInventory and exp:GetInventory(src)
-        if type(list) ~= 'table' then return {} end
+        local ok, list = pcall(function() return exp:GetInventory(src) end)
+        if not ok or type(list) ~= 'table' then return {} end
         local out = {}
         for slot, item in pairs(list) do
             if type(item) == 'table' and item.name then

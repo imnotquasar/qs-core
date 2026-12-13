@@ -1,7 +1,7 @@
 local stashZones = {}
 
 local function coreInventoryActive()
-    return GetResourceState('qs-coreinventory'):find('start') ~= nil
+    return GetResourceState('qs-coreinventory'):find('start') ~= nil and (GetResourceState('qs-inventory') == 'missing' and GetResourceState('ox_inventory') == 'missing')
 end
 
 local function advancedInventoryActive()
